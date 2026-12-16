@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - LaptopFix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <div class="logo">
+                <h1>Laptop<span>Fix</span></h1>
+                <p>Service Laptop & Sparepart</p>
+            </div>
+
+            <h2>Daftar Akun</h2>
+            <p class="subtitle">Buat akun untuk menikmati semua fitur kami</p>
+
+            <form onsubmit="daftarAkun(event)">
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="konfirmasi">Konfirmasi Password</label>
+                    <input type="password" id="konfirmasi" placeholder="Ulangi password" required>
+                </div>
+
+                <p id="pesanDaftar" style="font-size: 14px;"></p>
+
+                <button type="submit" class="btn-primary">
+                    Daftar Sekarang
+                </button>
+
+            </form>
+
+            <p class="register-link">
+                Sudah punya akun?
+                <a href="index.html">Login</a>
+            </p>
+
+        </section>
+    </main>
+
+    <script>
+        function daftarAkun(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama").value.trim();
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const konfirmasi = document.getElementById("konfirmasi").value;
+            const pesan = document.getElementById("pesanDaftar");
+
+            let akun = JSON.parse(localStorage.getItem("akunLaptopFix")) || [];
+
+            if (password !== konfirmasi) {
+                pesan.style.color = "red";
+                pesan.textContent = "Konfirmasi password tidak sama!";
+                return;
+            }
+
+            const emailTerdaftar = akun.some(user => user.email === email);
+
+            if (emailTerdaftar) {
+                pesan.style.color = "red";
+                pesan.textContent = "Email sudah terdaftar!";
+                return;
+            }
+
+            akun.push({
+                nama: nama,
+                email: email,
+                password: password
+            });
+
+            localStorage.setItem("akunLaptopFix", JSON.stringify(akun));
+
+            alert("Pendaftaran berhasil! Silakan login.");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Status - LaptopFix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+        <h2 class="brand">Laptop<span>Fix</span></h2>
+
+        <nav>
+            <a href="home.html">Beranda</a>
+            <a href="booking.html">Booking Service</a>
+            <a href="tracking.html" class="active">Tracking</a>
+            <a href="sparepart.html">Sparepart</a>
+            <a href="home.html#kontak">Kontak</a>
+        </nav>
+
+        <a href="index.html" class="login-btn">Logout</a>
+    </header>
+
+
+    <!-- TRACKING -->
+    <section class="tracking-section">
+
+        <div class="tracking-heading">
+            <span class="tagline">LAPTOPFIX TRACKING</span>
+            <h1>Lacak Status Booking</h1>
+            <p>
+                <p>
+                    Masukkan kode booking untuk mengetahui informasi dan status pesanan atau service laptop Anda.
+                </p>
+            </p>
+        </div>
+
+        <!-- FORM PENCARIAN -->
+        <div class="tracking-search">
+            <label for="kodeBooking">Kode Booking</label>
+
+            <div class="tracking-input">
+                <input type="text" id="kodeBooking" placeholder="Contoh: LPF976916">
+
+                <button type="button" onclick="cekStatus()">
+                    Lacak
+                </button>
+            </div>
+        </div>
+
+        <!-- HASIL TRACKING -->
+        <div class="tracking-result" id="hasilTracking" style="display: none;">
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>LaptopFix</h3>
+        <p>Solusi Service Laptop & Sparepart Anda.</p>
+        <p>© 2026 LaptopFix. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function cekStatus() {
+
+            const kodeInput = document
+                .getElementById('kodeBooking')
+                .value.trim().toUpperCase();
+
+            const hasil = document.getElementById('hasilTracking');
+
+            let data = null;
+
+            try {
+                data = JSON.parse(localStorage.getItem('dataBooking'));
+            } catch (error) {
+                data = null;
+            }
+
+            hasil.style.display = 'block';
+
+            if (!kodeInput) {
+                hasil.innerHTML = `
+            <h3>Masukkan Kode Booking</h3>
+            <p>Silakan isi kode booking terlebih dahulu.</p>
+        `;
+                return;
+            }
+
+            if (!data || !data.kode || kodeInput !== data.kode.toUpperCase()) {
+                hasil.innerHTML = `
+            <h3>Kode Booking Tidak Ditemukan</h3>
+            <p>Periksa kembali kode booking yang Anda masukkan.</p>
+        `;
+                return;
+            }
+
+            // Membedakan jenis booking
+            const isSparepart = data.layanan === 'Pembelian Sparepart';
+
+            // Proses tracking sparepart
+            const trackingSparepart = `
+        <h3 class="progress-title">Proses Pembelian Sparepart</h3>
+
+        <div class="progress-list">
+            <div class="progress-item active">
+                <span class="progress-dot"></span>
+                <div>
+                    <h4>Pesanan Diterima</h4>
+                    <p>Pesanan sparepart berhasil diterima.</p>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <span class="progress-dot"></span>
+                <div>
+                    <h4>Menyiapkan Sparepart</h4>
+                    <p>Admin sedang menyiapkan barang pesanan.</p>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <span class="progress-dot"></span>
+                <div>
+                    <h4>Siap Diambil</h4>
+                    <p>Sparepart sudah siap diambil pelanggan.</p>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <span class="progress-dot"></span>
+                <div>
+                    <h4>Selesai</h4>
+                    <p>Pesanan telah selesai.</p>
+                </div>
+            </div>
+        </div>
+    `;
+
+            // Proses tracking service laptop
+            const trackingService = `
+        <h3 class="progress-title">Proses Service Laptop</h3>
+
+        <div class="progress-list">
+            <div class="progress-item active">
+                <span class="progress-dot"></span>
+                <div>
+                    <h4>Booking Diterima</h4>
+                    <p>Booking service berhasil diterima.</p>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <span class="progress-dot"></span>
+                <div>
+                    <h4>Pemeriksaan Laptop</h4>
+                    <p>Menunggu proses pemeriksaan teknisi.</p>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <span class="progress-dot"></span>
+                <div>
+                    <h4>Sedang Diperbaiki</h4>
+                    <p>Menunggu proses perbaikan laptop.</p>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <span class="progress-dot"></span>
+                <div>
+                    <h4>Selesai</h4>
+                    <p>Laptop siap diambil pelanggan.</p>
+                </div>
+            </div>
+        </div>
+    `;
+
+            // Menampilkan hasil tracking
+            hasil.innerHTML = `
+        <div class="result-header">
+            <div>
+                <span class="status-label">Kode Booking</span>
+                <h3>${data.kode}</h3>
+            </div>
+
+            <span class="status-badge">
+                ${data.status}
+            </span>
+        </div>
+
+        <div class="result-info">
+            <p><strong>Nama:</strong> ${data.nama}</p>
+            <p><strong>Nomor WhatsApp:</strong> ${data.whatsapp}</p>
+            <p><strong>Jenis Laptop:</strong> ${data.laptop}</p>
+            <p><strong>Produk:</strong> ${data.produk}</p>
+            <p><strong>Layanan:</strong> ${data.layanan}</p>
+            <p><strong>Keluhan:</strong> ${data.keluhan || 'Tidak ada'}</p>
+            <p><strong>Tanggal Booking:</strong> ${data.tanggal}</p>
+        </div>
+
+        ${isSparepart ? trackingSparepart : trackingService}
+    `;
+        }
+    </script>
+
+</body>
+
+</html>

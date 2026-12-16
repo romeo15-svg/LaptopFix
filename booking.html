@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Service - LaptopFix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <h2 class="brand">Laptop<span>Fix</span></h2>
+
+        <nav>
+            <a href="home.html">Beranda</a>
+            <a href="booking.html" class="active">Booking Service</a>
+            <a href="tracking.html">Tracking</a>
+            <a href="sparepart.html">Sparepart</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+
+        <a href="index.html" class="login-btn">Logout</a>
+    </header>
+
+    <!-- BOOKING SECTION -->
+    <section class="booking-section">
+
+        <div class="booking-heading">
+            <span class="tagline">LAPTOPFIX BOOKING</span>
+            <h1>Booking Service Laptop</h1>
+            <p>
+                Isi formulir berikut untuk melakukan pemesanan layanan perbaikan laptop Anda.
+            </p>
+        </div>
+
+        <!-- FORM BOOKING -->
+        <form class="booking-form" id="bookingForm">
+
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+            </div>
+
+            <div class="form-group">
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="Contoh: 081234567890" pattern="08[0-9]{8,11}" title="Masukkan nomor dengan format 08 dan 10-13 digit" required>
+            </div>
+
+            <div class="form-group">
+                <label for="laptop">Jenis Laptop</label>
+                <input type="text" id="laptop" name="laptop" placeholder="Contoh: ASUS VivoBook" required>
+            </div>
+
+            <div class="form-group" id="produkGroup">
+                <label for="produk">Produk yang Ingin Dipesan</label>
+                <select id="produk" name="produk">
+                    <option value="">Pilih Produk</option>
+                    <option value="SSD Laptop">SSD Laptop</option>
+                    <option value="RAM Laptop">RAM Laptop</option>
+                    <option value="Keyboard Laptop">Keyboard Laptop</option>
+                    <option value="Mouse Laptop">Mouse Laptop</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="layanan">Jenis Layanan</label>
+                <select id="layanan" name="layanan" required>
+                    <option value="">Pilih Layanan</option>
+                    <option value="Pembelian Sparepart">Pembelian Sparepart</option>
+                    <option value="Service Hardware">Service Hardware</option>
+                    <option value="Service Software">Service Software</option>
+                    <option value="Install Ulang">Install Ulang</option>
+                    <option value="Upgrade Laptop">Upgrade Laptop</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="keluhan">Keluhan Kerusakan</label>
+                <textarea id="keluhan" name="keluhan" rows="4" placeholder="Jelaskan kerusakan laptop Anda..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="tanggalBooking">Tanggal Booking</label>
+                <input type="date" id="tanggalBooking" name="tanggal" required>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Kirim Booking
+            </button>
+
+        </form>
+
+        <!-- PESAN BOOKING -->
+        <div id="pesanBooking" class="pesan-booking"></div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="kontak">
+        <h3>LaptopFix</h3>
+        <p>Solusi Service Laptop & Sparepart Anda.</p>
+        <p>© 2026 LaptopFix. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mengambil pilihan produk dari halaman Sparepart
+        const params = new URLSearchParams(window.location.search);
+        const produkURL = params.get('produk');
+
+        const pilihanProduk = document.getElementById('produk');
+        const produkGroup = document.getElementById('produkGroup');
+        const pilihanLayanan = document.getElementById('layanan');
+        const kolomKeluhan = document.getElementById('keluhan');
+
+        // Mengambil elemen form
+        const form = document.getElementById('bookingForm');
+        const pesan = document.getElementById('pesanBooking');
+        const tanggalBooking = document.getElementById('tanggalBooking');
+
+        // Mengisi produk otomatis jika berasal dari halaman Sparepart
+        if (produkURL && pilihanProduk) {
+            const pilihanValid = Array.from(pilihanProduk.options)
+                .some(option => option.value === produkURL);
+
+            if (pilihanValid) {
+                pilihanProduk.value = produkURL;
+                pilihanLayanan.value = 'Pembelian Sparepart';
+            }
+        }
+
+        // Mengatur tampilan form berdasarkan jenis layanan
+        function aturFormBooking() {
+            const layanan = pilihanLayanan.value;
+
+            if (layanan === 'Pembelian Sparepart') {
+                produkGroup.style.display = 'block';
+                pilihanProduk.required = true;
+
+                kolomKeluhan.required = false;
+                kolomKeluhan.placeholder = 'Keluhan boleh dikosongkan jika hanya membeli sparepart';
+
+            } else if (layanan === 'Upgrade Laptop') {
+                produkGroup.style.display = 'block';
+                pilihanProduk.required = true;
+
+                kolomKeluhan.required = true;
+                kolomKeluhan.placeholder = 'Jelaskan kebutuhan upgrade laptop Anda...';
+
+            } else if (
+                layanan === 'Service Hardware' ||
+                layanan === 'Service Software' ||
+                layanan === 'Install Ulang'
+            ) {
+                produkGroup.style.display = 'none';
+                pilihanProduk.required = false;
+                pilihanProduk.value = '';
+
+                kolomKeluhan.required = true;
+                kolomKeluhan.placeholder = 'Jelaskan kerusakan laptop Anda...';
+
+            } else {
+                produkGroup.style.display = 'none';
+                pilihanProduk.required = false;
+                pilihanProduk.value = '';
+
+                kolomKeluhan.required = false;
+                kolomKeluhan.placeholder = 'Pilih jenis layanan terlebih dahulu...';
+            }
+        }
+
+        // Jalankan saat jenis layanan berubah
+        pilihanLayanan.addEventListener('change', aturFormBooking);
+
+        // Jalankan saat halaman pertama dibuka
+        aturFormBooking();
+
+        // Mencegah pemilihan tanggal yang sudah lewat
+        const hariIni = new Date();
+        const tahun = hariIni.getFullYear();
+        const bulan = String(hariIni.getMonth() + 1).padStart(2, '0');
+        const tanggal = String(hariIni.getDate()).padStart(2, '0');
+
+        tanggalBooking.min = `${tahun}-${bulan}-${tanggal}`;
+
+        // Proses pengiriman booking
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const kodeBooking = 'LPF' +
+                Date.now().toString().slice(-6);
+
+            const dataBooking = {
+                kode: kodeBooking,
+                nama: form.elements['nama'].value.trim(),
+                whatsapp: form.elements['whatsapp'].value.trim(),
+                laptop: form.elements['laptop'].value.trim(),
+                produk: form.elements['produk'].value,
+                layanan: form.elements['layanan'].value,
+                keluhan: form.elements['keluhan'].value.trim(),
+                tanggal: form.elements['tanggal'].value,
+                status: 'Booking Diterima'
+            };
+
+            // Menyimpan data booking
+            localStorage.setItem(
+                'dataBooking',
+                JSON.stringify(dataBooking)
+            );
+
+            // Menampilkan hasil booking
+            pesan.innerHTML = `
+        <h3>Booking Berhasil!</h3>
+        <p>Terima kasih telah menggunakan layanan LaptopFix.</p>
+        <p>Kode Booking Anda:</p>
+        <h2 id="kodeHasil"></h2>
+        <p>Simpan kode ini untuk mengecek status booking.</p>
+        <a href="tracking.html" class="product-btn">
+            Cek Status Booking
+        </a>
+    `;
+
+            document.getElementById('kodeHasil').textContent =
+                kodeBooking;
+
+            pesan.style.display = 'block';
+            form.style.display = 'none';
+        });
+    </script>
+
+</body>
+
+</html>

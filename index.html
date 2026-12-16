@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LaptopFix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <div class="logo">
+                <h1>Laptop<span>Fix</span></h1>
+                <p>Service Laptop & Sparepart</p>
+            </div>
+
+            <h2>Selamat Datang</h2>
+            <p class="subtitle">Masuk dan lanjutkan aktivitas Anda</p>
+
+            <form class="auth-form" onsubmit="loginAkun(event)">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email yang didaftarkan" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+
+                <p id="pesanLogin" style="color: red; font-size: 14px;"></p>
+
+                <button type="submit" class="btn-primary">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="register-link">
+                Belum punya akun?
+                <a href="daftar.html">Daftar</a>
+            </p>
+
+        </section>
+    </main>
+
+    <script>
+        function loginAkun(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const pesan = document.getElementById("pesanLogin");
+
+            const akun = JSON.parse(localStorage.getItem("akunLaptopFix")) || [];
+
+            const akunDitemukan = akun.find(user => user.email === email);
+
+            if (!akunDitemukan) {
+                pesan.textContent = "Email tidak terdaftar!";
+                return;
+            }
+
+            if (akunDitemukan.password !== password) {
+                pesan.textContent = "Password salah!";
+                return;
+            }
+
+            pesan.style.color = "green";
+            pesan.textContent = "Login berhasil!";
+
+            window.location.href = "home.html";
+        }
+    </script>
+
+</body>
+
+</html>

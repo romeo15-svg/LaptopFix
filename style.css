@@ -1,0 +1,1778 @@
+/* =================================
+   RESET DASAR
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111827;
+    background: #F3F4F6;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 8%;
+    background: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    position: relative;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: bold;
+    color: #111827;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: #2563EB;
+}
+
+.navbar nav a {
+    color: #374151;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+
+/* Saat kursor diarahkan atau diklik */
+
+.navbar nav a:hover,
+.navbar nav a:focus {
+    color: #2563EB;
+}
+
+
+/* Tetap biru selama berada di halaman tersebut */
+
+.navbar nav a.active {
+    color: #2563EB;
+}
+
+.login-btn {
+    background: #2563EB;
+    color: #FFFFFF;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.login-btn:hover {
+    background: #1D4ED8;
+}
+
+
+/* =================================
+   LOGIN DAN REGISTER
+================================= */
+
+.auth-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background: #F3F4F6;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 35px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    font-size: 32px;
+    color: #111827;
+}
+
+.logo h1 span {
+    color: #2563EB;
+}
+
+.logo p {
+    color: #6B7280;
+    margin-top: 8px;
+}
+
+.auth-card h2 {
+    font-size: 23px;
+    margin-bottom: 3px;
+}
+
+.subtitle {
+    color: #6B7280;
+    margin-bottom: 25px;
+}
+
+.auth-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    background: #FFFFFF;
+    font-size: 14px;
+    color: #111827;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 23px;
+    background: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #1D4ED8;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 15px;
+    color: #6B7280;
+}
+
+.register-link a {
+    color: #2563EB;
+    font-weight: bold;
+}
+
+
+/* =================================
+   HOME / HERO
+================================= */
+
+.hero {
+    min-height: 500px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: #EFF6FF;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    color: #6B7280;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 45%;
+    max-width: 500px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+
+/* =================================
+   SECTION
+================================= */
+
+.section {
+    padding: 60px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #6B7280;
+}
+
+
+/* =================================
+   LAYANAN DAN PRODUK
+================================= */
+
+.service-container,
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card,
+.product-card {
+    padding: 25px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.service-card h3,
+.product-card h3 {
+    margin: 12px 0;
+}
+
+.service-card p,
+.product-card p {
+    color: #6B7280;
+    margin-bottom: 15px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.product-price {
+    color: #2563EB;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-btn {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #2563EB;
+    color: #FFFFFF;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.product-btn:hover {
+    background: #1D4ED8;
+}
+
+
+/* =================================
+   BOOKING SERVICE
+================================= */
+
+.booking-section {
+    min-height: 80vh;
+    padding: 55px 8%;
+    background: #F3F4F6;
+}
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-heading .tagline {
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.booking-heading h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.booking-heading p {
+    color: #6B7280;
+}
+
+.booking-form {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.booking-form .form-group {
+    margin-bottom: 18px;
+}
+
+.booking-form .btn-primary {
+    width: 100%;
+    padding: 14px;
+}
+
+.pesan-booking {
+    display: none;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.pesan-booking h3 {
+    color: #16A34A;
+    margin-bottom: 10px;
+}
+
+
+/* =================================
+   TRACKING
+================================= */
+
+.tracking-section {
+    min-height: 75vh;
+    padding: 60px 8%;
+    background: #F3F4F6;
+}
+
+.tracking-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tracking-heading .tagline {
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tracking-heading h1 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.tracking-heading p {
+    color: #6B7280;
+}
+
+.tracking-search,
+.tracking-result {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    padding: 25px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.tracking-search label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.tracking-input {
+    display: flex;
+    gap: 10px;
+}
+
+.tracking-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+}
+
+.tracking-input button {
+    padding: 13px 25px;
+    background: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tracking-input button:hover {
+    background: #1D4ED8;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.status-label {
+    color: #6B7280;
+    font-size: 13px;
+}
+
+.status-badge {
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.result-info {
+    padding: 20px 0;
+}
+
+.result-info p {
+    margin-bottom: 12px;
+    color: #374151;
+    overflow-wrap: anywhere;
+}
+
+.progress-title {
+    margin: 15px 0 25px;
+}
+
+.progress-list {
+    border-left: 2px solid #D1D5DB;
+    margin-left: 8px;
+    padding-left: 25px;
+}
+
+.progress-item {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.progress-dot {
+    position: absolute;
+    left: -33px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #D1D5DB;
+}
+
+.progress-item.active .progress-dot {
+    background: #2563EB;
+}
+
+.progress-item p {
+    color: #6B7280;
+    font-size: 14px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    padding: 30px 8%;
+    background: #111827;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.footer h3 {
+    margin-bottom: 8px;
+    font-size: 23px;
+}
+
+.footer p {
+    color: #D1D5DB;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* =================================
+   RESPONSIVE TABLET
+================================= */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 15px 5%;
+        gap: 15px;
+    }
+    .navbar nav {
+        gap: 15px;
+    }
+    .hero {
+        padding: 50px 5%;
+    }
+    .service-container,
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =================================
+   RESPONSIVE HP
+================================= */
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        padding: 18px 5%;
+        gap: 15px;
+    }
+    .navbar nav {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+    }
+    .navbar nav a {
+        font-size: 13px;
+    }
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 5%;
+    }
+    .hero-content h1 {
+        font-size: 29px;
+    }
+    .hero img {
+        width: 100%;
+    }
+    .section {
+        padding: 45px 5%;
+    }
+    .service-container,
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+    .booking-section,
+    .tracking-section {
+        padding: 40px 5%;
+    }
+    .booking-heading h1,
+    .tracking-heading h1 {
+        font-size: 26px;
+    }
+    .booking-form,
+    .tracking-search,
+    .tracking-result {
+        padding: 20px;
+    }
+    .tracking-input {
+        flex-direction: column;
+    }
+    .tracking-input button {
+        width: 100%;
+    }
+    .result-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .auth-card {
+        padding: 30px 22px;
+    }
+    .auth-card h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* Mengatur jarak navigasi */
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    display: inline-block;
+    padding: 5px 0;
+    white-space: nowrap;
+}
+
+
+/* Tampilan HP */
+
+@media (max-width: 600px) {
+    .navbar nav {
+        gap: 12px 18px;
+    }
+}
+
+
+/* KONTAK LAPTOPFIX */
+
+.contact-section {
+    padding: 60px 8%;
+    background: #FFFFFF;
+}
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.contact-heading .tagline {
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.contact-heading h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.contact-heading p {
+    color: #6B7280;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    padding: 25px;
+    background: #F3F4F6;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact-card h3 {
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.contact-card p {
+    color: #6B7280;
+    margin-bottom: 12px;
+}
+
+.contact-card a {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #2563EB;
+    color: white;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =================================
+   PERBAIKAN HALAMAN HOME
+================================= */
+
+
+/* HERO */
+
+.hero {
+    min-height: 500px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: #EFF6FF;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 550px;
+}
+
+.hero-content .tagline {
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero-content p {
+    color: #6B7280;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #2563EB;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #1D4ED8;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 480px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+
+/* LAYANAN */
+
+.services {
+    padding: 65px 8%;
+    background: #F3F4F6;
+}
+
+.services .section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.services .section-heading h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.services .section-heading p {
+    color: #6B7280;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: #FFFFFF;
+    padding: 25px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #6B7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.service-btn {
+    display: inline-block;
+    padding: 11px 17px;
+    background: #2563EB;
+    color: #FFFFFF;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.service-btn:hover {
+    background: #1D4ED8;
+}
+
+
+/* TENTANG */
+
+.about {
+    padding: 60px 8%;
+    text-align: center;
+    background: #FFFFFF;
+}
+
+.about h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about p {
+    max-width: 650px;
+    margin: auto;
+    color: #6B7280;
+}
+
+
+/* KONTAK */
+
+.contact-section {
+    padding: 60px 8%;
+    background: #F3F4F6;
+}
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.contact-heading .tagline {
+    color: #2563EB;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.contact-heading h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.contact-heading p,
+.contact-card p {
+    color: #6B7280;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.contact-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact-card h3 {
+    margin-bottom: 12px;
+}
+
+.contact-card a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 18px;
+    background: #2563EB;
+    color: #FFFFFF;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+
+/* RESPONSIVE HOME */
+
+@media (max-width: 900px) {
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 5%;
+    }
+    .hero-content h1 {
+        font-size: 29px;
+    }
+    .hero-image {
+        justify-content: center;
+        width: 100%;
+    }
+    .hero-image img {
+        height: 250px;
+    }
+    .services,
+    .about,
+    .contact-section {
+        padding: 45px 5%;
+    }
+    .service-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== SPAREPART HERO MODERN ===== */
+
+.sparepart-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 85px 25px 95px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+    color: white;
+    border-radius: 0 0 30px 30px;
+}
+
+
+/* Dekorasi lingkaran */
+
+.sparepart-hero::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    top: -160px;
+    left: -80px;
+}
+
+.sparepart-hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(96, 165, 250, 0.15);
+    bottom: -150px;
+    right: -50px;
+}
+
+.sparepart-hero .tagline {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    color: #bfdbfe;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.sparepart-hero h1 {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 46px;
+    font-weight: 800;
+    margin: 0 0 18px;
+}
+
+.sparepart-hero p {
+    position: relative;
+    z-index: 1;
+    color: #dbeafe;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .sparepart-hero {
+        padding: 65px 20px 75px;
+    }
+    .sparepart-hero h1 {
+        font-size: 32px;
+    }
+    .sparepart-hero p {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   LAPTOPFIX - MODERN DESIGN UPDATE
+   ========================================= */
+
+
+/* Warna dan tampilan umum */
+
+body {
+    background: #F4F7FC;
+    color: #172033;
+}
+
+a,
+button {
+    transition: all 0.25s ease;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.97);
+    min-height: 82px;
+    padding: 15px 7%;
+    box-shadow: 0 5px 25px rgba(15, 23, 42, 0.07);
+}
+
+.brand {
+    font-size: 29px;
+    letter-spacing: -1px;
+}
+
+.navbar nav {
+    gap: 26px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    position: relative;
+}
+
+.navbar nav a.active {
+    color: #2563EB;
+}
+
+.login-btn {
+    border-radius: 30px;
+    padding: 11px 24px;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+
+/* LOGIN DAN DAFTAR */
+
+.auth-container {
+    background: radial-gradient(circle at top left, #DBEAFE, transparent 40%), linear-gradient(135deg, #EFF6FF, #F8FAFC);
+}
+
+.auth-card {
+    max-width: 440px;
+    padding: 42px 38px;
+    border: 1px solid #E5EFFF;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(30, 64, 175, 0.12);
+}
+
+.logo h1 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+}
+
+.auth-card h2 {
+    font-size: 25px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid #DCE3EF;
+    border-radius: 11px;
+    padding: 14px 15px;
+    background: #FAFCFF;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    background: #FFFFFF;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+}
+
+.btn-primary {
+    border-radius: 11px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.2);
+}
+
+.auth-card .btn-primary {
+    width: 100%;
+}
+
+
+/* BERANDA */
+
+.hero {
+    background: linear-gradient(120deg, #EFF6FF, #DBEAFE);
+    padding: 85px 8%;
+    min-height: 540px;
+}
+
+.hero-content .tagline {
+    display: inline-block;
+    background: #DBEAFE;
+    padding: 8px 15px;
+    border-radius: 30px;
+    color: #1D4ED8;
+}
+
+.hero-content h1 {
+    color: #111827;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -1.5px;
+}
+
+.hero-content p {
+    line-height: 1.8;
+}
+
+.hero-image img {
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(30, 64, 175, 0.15);
+}
+
+.hero-btn,
+.service-btn,
+.product-btn {
+    border-radius: 30px;
+    padding: 12px 23px;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.15);
+}
+
+.hero-btn:hover,
+.service-btn:hover,
+.product-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+
+
+/* SECTION DAN JUDUL */
+
+.services,
+.about,
+.contact-section,
+.sparepart-section {
+    padding: 75px 8%;
+}
+
+.section-heading h2,
+.contact-heading h2 {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+}
+
+.section-heading p,
+.contact-heading p {
+    color: #64748B;
+}
+
+
+/* KARTU LAYANAN */
+
+.service-card {
+    border: 1px solid #E8EEF8;
+    border-radius: 20px;
+    padding: 30px 22px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.10);
+}
+
+.service-icon {
+    background: #EFF6FF;
+    color: #2563EB;
+    width: 75px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+}
+
+
+/* BOOKING */
+
+.booking-section {
+    padding: 75px 6%;
+    background: radial-gradient(circle at top right, #DBEAFE, transparent 35%), #F4F7FC;
+}
+
+.booking-heading .tagline,
+.tracking-heading .tagline {
+    display: inline-block;
+    background: #DBEAFE;
+    padding: 8px 16px;
+    border-radius: 30px;
+    color: #1D4ED8;
+}
+
+.booking-heading h1,
+.tracking-heading h1 {
+    font-size: 36px;
+    letter-spacing: -1px;
+}
+
+.booking-form {
+    border: 1px solid #E5EFFF;
+    border-radius: 22px;
+    padding: 38px;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.07);
+}
+
+.pesan-booking {
+    border-radius: 20px;
+    border: 1px solid #E5EFFF;
+}
+
+
+/* TRACKING */
+
+.tracking-section {
+    padding: 75px 6%;
+    background: radial-gradient(circle at top left, #DBEAFE, transparent 35%), #F4F7FC;
+}
+
+.tracking-search,
+.tracking-result {
+    border: 1px solid #E5EFFF;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+.tracking-input input {
+    border: 1px solid #DCE3EF;
+    border-radius: 10px;
+}
+
+.tracking-input button {
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+}
+
+.status-badge {
+    border-radius: 30px;
+    padding: 9px 15px;
+}
+
+.progress-item {
+    padding-bottom: 8px;
+}
+
+
+/* SPAREPART HEADER */
+
+.sparepart-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 90px 20px;
+    color: #FFFFFF;
+    background: linear-gradient(120deg, #0F172A, #1E3A8A, #2563EB);
+    border-radius: 0 0 35px 35px;
+}
+
+.sparepart-hero::before,
+.sparepart-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.sparepart-hero::before {
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.07);
+    top: -180px;
+    left: -80px;
+}
+
+.sparepart-hero::after {
+    width: 280px;
+    height: 280px;
+    background: rgba(96, 165, 250, 0.15);
+    bottom: -160px;
+    right: -50px;
+}
+
+.sparepart-hero .tagline {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    color: #DBEAFE;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 9px 18px;
+    border-radius: 30px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.sparepart-hero h1 {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    font-size: clamp(34px, 5vw, 48px);
+    margin: 18px 0;
+    letter-spacing: -1.5px;
+}
+
+.sparepart-hero p {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin: auto;
+    color: #DBEAFE;
+    line-height: 1.8;
+}
+
+
+/* KARTU PRODUK */
+
+.sparepart-section {
+    background: #F4F7FC;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.product-card {
+    min-width: 0;
+    overflow: hidden;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E8EEF8;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.10);
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin: 15px 0 10px;
+}
+
+.product-info p {
+    min-height: 48px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748B;
+}
+
+.product-info h4 {
+    color: #2563EB;
+    margin: 15px 0;
+}
+
+
+/* TENTANG DAN KONTAK */
+
+.about {
+    background: #FFFFFF;
+}
+
+.contact-section {
+    background: #F4F7FC;
+}
+
+.contact-card {
+    background: #FFFFFF;
+    border: 1px solid #E8EEF8;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: linear-gradient(120deg, #0F172A, #172554);
+    padding: 40px 8%;
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1000px) {
+    .product-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .hero {
+        padding: 60px 6%;
+    }
+}
+
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+    .navbar nav {
+        gap: 12px 16px;
+    }
+    .hero {
+        padding: 45px 6%;
+    }
+    .hero-image img {
+        height: 240px;
+    }
+    .services,
+    .about,
+    .contact-section,
+    .sparepart-section {
+        padding: 50px 5%;
+    }
+    .sparepart-hero {
+        padding: 65px 20px;
+        border-radius: 0 0 25px 25px;
+    }
+    .booking-section,
+    .tracking-section {
+        padding: 45px 5%;
+    }
+    .booking-form {
+        padding: 24px 18px;
+    }
+    .tracking-search,
+    .tracking-result {
+        padding: 22px 18px;
+    }
+    .product-container,
+    .service-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    .product-card img {
+        height: 200px;
+    }
+    .booking-heading h1,
+    .tracking-heading h1 {
+        font-size: 28px;
+    }
+    .auth-card {
+        padding: 32px 22px;
+    }
+}
+
+
+/* =================================
+   BOOKING & TRACKING HERO
+   ================================= */
+
+.booking-heading,
+.tracking-heading {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 65px 25px;
+    margin-bottom: 40px;
+    color: #FFFFFF;
+    background: linear-gradient( 120deg, #0F172A, #1E3A8A, #2563EB);
+    border-radius: 25px;
+}
+
+
+/* Dekorasi lingkaran */
+
+.booking-heading::before,
+.tracking-heading::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    top: -170px;
+    left: -60px;
+}
+
+.booking-heading::after,
+.tracking-heading::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(96, 165, 250, 0.15);
+    bottom: -150px;
+    right: -40px;
+}
+
+
+/* Label kecil */
+
+.booking-heading .tagline,
+.tracking-heading .tagline {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 30px;
+    color: #DBEAFE;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+
+/* Judul */
+
+.booking-heading h1,
+.tracking-heading h1 {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 18px 0;
+    letter-spacing: -1px;
+}
+
+
+/* Deskripsi */
+
+.booking-heading p,
+.tracking-heading p {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin: auto;
+    color: #DBEAFE;
+    line-height: 1.8;
+}
+
+
+/* Panel form booking */
+
+.booking-form {
+    max-width: 750px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 38px;
+    border: 1px solid #E5EFFF;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.07);
+}
+
+
+/* Panel tracking */
+
+.tracking-search,
+.tracking-result {
+    max-width: 850px;
+    margin: 0 auto 25px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    border: 1px solid #E5EFFF;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.07);
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .booking-heading,
+    .tracking-heading {
+        padding: 50px 18px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+    }
+    .booking-form {
+        padding: 24px 18px;
+    }
+    .tracking-search,
+    .tracking-result {
+        padding: 22px 18px;
+    }
+}
+
+
+/* =================================
+   SAMAKAN HEADER BOOKING & TRACKING
+   DENGAN SPAREPART
+   ================================= */
+
+.booking-section,
+.tracking-section {
+    padding: 0 0 75px !important;
+}
+
+.booking-heading,
+.tracking-heading {
+    width: 100%;
+    box-sizing: border-box;
+    max-width: none;
+    margin: 0 0 40px;
+    padding: 90px 20px;
+    border-radius: 0 0 35px 35px;
+    text-align: center;
+    background: linear-gradient( 120deg, #0F172A, #1E3A8A, #2563EB);
+}
+
+
+/* Posisi tulisan */
+
+.booking-heading .tagline,
+.tracking-heading .tagline,
+.booking-heading h1,
+.tracking-heading h1,
+.booking-heading p,
+.tracking-heading p {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Form tetap berada di tengah */
+
+.booking-form {
+    width: 90%;
+    max-width: 750px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.tracking-search,
+.tracking-result {
+    width: 90%;
+    max-width: 850px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* Tampilan HP */
+
+@media (max-width: 600px) {
+    .booking-heading,
+    .tracking-heading {
+        padding: 65px 20px;
+        border-radius: 0 0 25px 25px;
+    }
+    .booking-form,
+    .tracking-search,
+    .tracking-result {
+        width: 92%;
+    }
+}
